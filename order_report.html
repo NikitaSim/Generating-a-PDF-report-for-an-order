@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ №{{.ID}}</title>
+
+    <!-- подключение статики -->
+    <link rel="stylesheet" href="http://localhost:8080/static/style.css">
+</head>
+<body>
+    <h1>Заказ №{{.ID}}</h1>
+
+    <div class="info">
+        <p><strong>Клиент:</strong> {{.Customer}}</p>
+        <p><strong>Дата:</strong> {{.Date}}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Наименование</th>
+                <th>Количество</th>
+                <th>Цена</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{range .Items}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td>{{.Quantity}}</td>
+                <td class="number">{{printf "%.2f" .Price}}</td>
+                <td class="number">{{printf "%.2f" (mul .Price .Quantity)}}</td>
+            </tr>
+        {{end}}
+        </tbody>
+    </table>
+</body>
+</html>
